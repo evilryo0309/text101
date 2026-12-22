@@ -2,7 +2,7 @@
 
 > A Unity text adventure practice in C#, kept in two versions: an enum state machine and an unfinished ScriptableObject rewrite.
 
-Unity 文字冒險遊戲練習,2021 年 4 月建立。專案內保留了兩個版本。
+Unity 文字冒險遊戲練習。2021 年 4 月提交到 GitHub,舊版檔案的 `.meta` 記錄的建立時間是 2017 年 12 月。專案內保留了兩個版本。
 
 ## 內容
 
