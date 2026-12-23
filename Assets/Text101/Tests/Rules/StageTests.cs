@@ -50,6 +50,18 @@ public class StageTests
         Assert.That(TextOf(stage), Is.EqualTo(text));
     }
 
+    [TestCase("20")]
+    [TestCase("21")]
+    public void WhereTheStoryStopsTheKeysLeadBackToTheTitle(string keys)
+    {
+        var stage = Read(keys);
+        Wait(stage, 30f);
+
+        Assert.That(stage.Press('1'), Is.False);
+        Assert.That(stage.Press('0'), Is.True);
+        Assert.That(stage.OnTitle, Is.True);
+    }
+
     [Test]
     public void ThePassageIsWrittenLetterByLetterAndThenTheButtonsCome()
     {
