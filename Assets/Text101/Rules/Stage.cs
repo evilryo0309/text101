@@ -18,7 +18,7 @@ namespace Text101
 
         private const float ChineseASecond = 14f, EnglishASecond = 60f;
 
-        private static readonly Story[] Stories = { Prison.Story, Headache.Story };
+        private static readonly Story[] Stories = { Prison.Story, StoppedClock.Story };
 
         private readonly Glide hand = new Glide(0.7f);
         private readonly HashSet<Passage> seen = new HashSet<Passage>();
@@ -48,8 +48,8 @@ namespace Text101
         public float Hand => hand.Now;
 
         public bool OnTitle => Story == null;
-        /// <summary>True on a passage that leads nowhere.</summary>
-        public bool Ended => !OnTitle && Passage.Doors.Count == 0;
+        /// <summary>True on the last passage of a way through the story.</summary>
+        public bool Ended => !OnTitle && Passage.Ending != Ending.None;
 
         /// <summary>How many characters of the passage are on the screen.</summary>
         public int Shown => OnTitle ? 0 : Math.Min((int)written, Passage.Text.Length);
@@ -61,25 +61,18 @@ namespace Text101
         /// <summary>True when the buttons are written in Chinese.</summary>
         public bool ChineseDoors => OnTitle || Ended ? Words.Chinese : Story.Chinese;
 
-        /// <summary>True once the reader has read the last passage of a story that has an end.</summary>
-        public bool Escaped => Ended && !Writing && Story.Finished;
+        /// <summary>True once the reader has read an ending that went well.</summary>
+        public bool Won => Ended && !Writing && Passage.Won;
 
         /// <summary>The line under the dial.</summary>
-        public string Caption
-        {
-            get
-            {
-                if (Escaped) return Words.TheEnd;
-                return Ended && !Writing ? Words.Unfinished : string.Format(Words.Scenes, Story.Passages.Count);
-            }
-        }
+        public string Caption => Ended && !Writing ? Words.Of(Passage.Ending) : string.Format(Words.Scenes, Story.Passages.Count);
 
         /// <summary>What the reader can do here, in the order of the buttons.</summary>
         public IReadOnlyList<Door> Doors
         {
             get
             {
-                if (OnTitle) return new[] { new Door('1', Words.Prison), new Door('2', Words.Headache) };
+                if (OnTitle) return new[] { new Door('1', Words.Prison), new Door('2', Words.Clock) };
                 return Ended ? new[] { new Door('0', Words.Back) } : Passage.Doors;
             }
         }

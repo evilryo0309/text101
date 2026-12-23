@@ -3,7 +3,7 @@ namespace Text101
     /// <summary>The prison escape from GameDev.tv's Complete Unity Developer course. See CREDITS.md.</summary>
     public static class Prison
     {
-        public static readonly Story Story = new Story(chinese: false, finished: true,
+        public static readonly Story Story = new Story(chinese: false,
             new Passage("cell",
                 "You are in a prison cell, and you want to escape. There are some dirty sheets on the bed, a mirror on the wall, " +
                 "and the door is locked from the outside.",
@@ -75,7 +75,7 @@ namespace Text101
                 "You're standing back in the corridor, now convincingly dressed as a cleaner. You strongly consider the run for freedom.",
                 new Door('S', "TAKE THE STAIRS", "courtyard"),
                 new Door('U', "UNDRESS", "in_closet")),
-            new Passage("courtyard",
+            new Passage("courtyard", Ending.Escape,
                 "You walk through the courtyard dressed as a cleaner. The guard tips his hat at you as you waltz past, claiming your " +
                 "freedom. Your heart races as you walk into the sunset."));
     }

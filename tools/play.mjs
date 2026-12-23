@@ -1,5 +1,5 @@
 // Plays the web build in headless Chrome, by touch on a 390 px phone or with --keys on a computer. It escapes from the
-// prison, and then reads the unfinished story to where it stops and starts over.
+// prison, and then reads the story of the stopped clock twice, to a bad ending and to a good one.
 //
 //   node tools/play.mjs <buildDir> [--keys] [--lang en] [--size 390x844] [--calm] [--pictures <dir>] [--record <dir>]
 import { run } from './player.mjs';
@@ -10,7 +10,11 @@ const ESCAPE = [
   ['cell', 1, 'M'], ['mirror', 0, 'T'], ['cell_mirror', 1, 'L'], ['lock_1', 0, 'O'], ['corridor_0', 1, 'F'],
   ['floor', 0, 'H'], ['corridor_1', 0, 'P'], ['in_closet', 0, 'D'], ['corridor_3', 0, 'S'],
 ];
-const HEADACHE = [['A0', 0, '0']];
+const RING_TOO_EARLY = [['bed', 0, '1'], ['tower', 2, '3'], ['rope', 0, '1']];
+const SET_THE_CLOCK = [
+  ['bed', 0, '1'], ['tower', 1, '2'], ['book', 0, '1'], ['tower', 0, '1'], ['gears', 0, '1'], ['running', 1, '2'],
+  ['steps', 1, '2'], ['half_past', 0, '1'], ['nest', 0, '1'],
+];
 
 await run(async (game) => {
   const choose = (door, key, options) =>
@@ -45,6 +49,9 @@ await run(async (game) => {
   await read(ESCAPE, 'courtyard');
   await startOver();
   await choose(1, '2');
-  await read(HEADACHE, 'B0');
+  await read(RING_TOO_EARLY, 'too_early');
+  await startOver();
+  await choose(1, '2');
+  await read(SET_THE_CLOCK, 'pigeon_leaves');
   await startOver();
 });

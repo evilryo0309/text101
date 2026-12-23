@@ -75,7 +75,7 @@ function charactersOf(font) {
 }
 
 test('the fonts can draw every character of the game', () => {
-  const words = ['Words', 'Prison', 'Headache'].map((name) => read(`Assets/Text101/Rules/${name}.cs`).toString('utf8')).join('');
+  const words = ['Words', 'Prison', 'StoppedClock'].map((name) => read(`Assets/Text101/Rules/${name}.cs`).toString('utf8')).join('');
   const shown = [...new Set([...words.matchAll(/"([^"]*)"/g)].flatMap(([, text]) => [...text]))];
   const latin = shown.filter((letter) => letter < '\x7f').concat([...'0123456789']);
   assert.ok(shown.length > latin.length, 'the texts have no Chinese');

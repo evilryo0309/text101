@@ -33,12 +33,12 @@ namespace Text101
             var pen = new DialPen(painter, fonts, stage.ChineseDoors, stage.Calm);
             var layout = stage.Layout;
             pen.Sky(layout.DialX, layout.DialY, layout.DialRadius, stage.Clock);
-            if (stage.Escaped) Dial.Burst(pen.Shapes, layout.DialX, layout.DialY, stage.Age, layout.DialRadius / 44f, DialInk.Now);
+            if (stage.Won) Dial.Burst(pen.Shapes, layout.DialX, layout.DialY, stage.Age, layout.DialRadius / 44f, DialInk.Now);
             DrawDial(pen, stage);
             if (stage.OnTitle) DrawTitle(pen, stage);
             else DrawPassage(pen, stage);
             DrawButtons(pen, stage, down);
-            if (stage.Escaped && !stage.Calm) Dial.Shards(pen.Shapes, layout.DialX, layout.DialY, stage.Age, Stage.FirstYear, 34f, layout.DialRadius / 74f, DialInk.Then);
+            if (stage.Won && !stage.Calm) Dial.Shards(pen.Shapes, layout.DialX, layout.DialY, stage.Age, Stage.FirstYear, 34f, layout.DialRadius / 74f, DialInk.Then);
             if (stage.OnTitle) pen.Iris(layout.DialX, layout.DialY, stage.Age);
             pen.Mute(stage.Muted);
         }
