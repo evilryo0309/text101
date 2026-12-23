@@ -23,8 +23,8 @@ public class ParagraphTests
     [Test]
     public void ChineseBreaksAnywhereButKeepsACommaAndABracketWithTheirWord()
     {
-        Assert.That(Lines("眼前好糊剛剛", 8f), Is.EqualTo(new[] { "眼前好糊", "剛剛" }));
-        Assert.That(Lines("眼前好糊，剛剛", 8f), Is.EqualTo(new[] { "眼前好", "糊，剛剛" }));
+        Assert.That(Lines("半夜漲潮開船", 8f), Is.EqualTo(new[] { "半夜漲潮", "開船" }));
+        Assert.That(Lines("半夜漲潮，開船", 8f), Is.EqualTo(new[] { "半夜漲", "潮，開船" }));
         Assert.That(Lines("兩個字〈越獄〉", 8f), Is.EqualTo(new[] { "兩個字", "〈越獄〉" }));
     }
 
