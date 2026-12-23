@@ -31,4 +31,18 @@ public class StoryTests
             Assert.That(passage.Doors.Select(door => door.Key), Is.Unique, passage.Name);
         }
     }
+
+    [TestCase("enourage")]
+    [TestCase("weilding")]
+    [TestCase("staris")]
+    [TestCase("Rummagaing")]
+    [TestCase("You heart")]
+    [TestCase("to to")]
+    [TestCase("trouble.You")]
+    [TestCase("looking-up")]
+    [TestCase("dress-up")]
+    public void ThePrisonHasNoTypingMistake(string mistake)
+    {
+        foreach (var passage in Prison.Story.Passages) Assert.That(passage.Text, Does.Not.Contain(mistake));
+    }
 }
