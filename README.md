@@ -6,6 +6,8 @@
 
 原作裡還有一個沒寫完的中文故事。因為不知道是誰寫的，重做時拿掉了。
 
+**[作品頁 Work page](https://evilryo0309.github.io/work/first-steps-in-unity/)** · **[線上玩 Play in the browser](https://evilryo0309.github.io/demos/text101/)**
+
 ![半夜發現大鐘停了，找出原因、調準時間，五點整漁船出港](docs/play.gif)
 
 ## 玩法
