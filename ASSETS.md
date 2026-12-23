@@ -15,8 +15,8 @@ Every file in the game that is not code. `tools/test/assets.test.mjs` fails when
 | `Assets/Text101/Text101.unity` | 遊戲場景 | Ian Ho 自製 | Ian Ho |
 | `Assets/Kit/Unity/Paint.shader` | 畫圖形和字 | Ian Ho 自製 | Ian Ho |
 | `Assets/WebGLTemplates/FullPage/index.html` | 網頁外框、載入圓環、分頁圖示 | Ian Ho 自製 | Ian Ho |
-| `docs/play.gif` | README 的遊戲畫面 | 用 `tools/play.mjs` 從網頁版錄下 | Ian Ho |
-| `docs/before-after.png` | 原作和重做放在一起 | 用 `tools/play.mjs` 從網頁版拍下，左邊是原作的畫面 | Ian Ho |
+| `docs/play.gif` | README 的遊戲畫面 | 用 `tools/play.mjs` 從網頁版錄下 | Ian Ho。〈越獄〉的文字是課程的，[MIT](CREDITS.md) |
+| `docs/before-after.png` | 原作和重做放在一起 | 右邊兩張用 `tools/play.mjs` 從重做的網頁版拍下。左邊兩張拍自原作，拍〈越獄〉那張時關掉了課程的標題圖 | Ian Ho。〈越獄〉的文字是課程的，[MIT](CREDITS.md) |
 
 轉盤、星星和按鈕都是程式畫的圖形，在 `Assets/Text101/View/DialLook.cs`、`Assets/Kit/Unity/Dial.cs` 和 `Assets/Kit/Unity/DialPen.cs`。音效在開始時由程式合成，音符寫在 `Assets/Kit/Core/Chimes.cs`。這兩類沒有素材檔。
 
