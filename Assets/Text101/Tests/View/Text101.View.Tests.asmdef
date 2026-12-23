@@ -1,0 +1,9 @@
+{
+    "name": "Text101.View.Tests",
+    "references": ["Kit.Core", "Kit.Unity", "Text101.Rules", "Text101.View"],
+    "includePlatforms": ["Editor"],
+    "overrideReferences": true,
+    "precompiledReferences": ["nunit.framework.dll"],
+    "autoReferenced": false,
+    "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}
