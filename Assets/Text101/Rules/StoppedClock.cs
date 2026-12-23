@@ -1,0 +1,66 @@
+namespace Text101
+{
+    /// <summary>A night in the clock tower of a fishing harbour. It was written for the 2026 remake.</summary>
+    public static class StoppedClock
+    {
+        /// <summary>The clue to the right time. It is the same page, read before or after the clock runs again.</summary>
+        private const string Tide =
+            "「今天的潮水。四點，退到第二級石階。四點半，退到第三級石階。五點以後水太淺，船出不去。」";
+
+        public static readonly Story Story = new Story(chinese: true,
+            new Passage("bed",
+                "你半夜醒來，覺得少了什麼聲音。是大鐘。漁港的大鐘不走了。五點鐘聲一響，漁船就要出港。今晚師父不在，看鐘的人只有你。",
+                new Door('1', "去鐘樓看看", "tower"),
+                new Door('2', "再睡一下", "sleep")),
+            new Passage("sleep",
+                "你跟自己說，鐘等一下就會走。再張開眼睛，窗外已經亮了。外面還是一點聲音也沒有。",
+                new Door('1', "跑去碼頭", "too_late")),
+            new Passage("tower",
+                "鐘樓裡只有你手上的燈。大鐘停在三點十分，齒輪一動也不動。桌上放著師父的本子，敲鐘的繩子掛在牆邊。",
+                new Door('1', "看看齒輪", "gears"),
+                new Door('2', "翻開本子", "book"),
+                new Door('3', "拉敲鐘的繩子", "rope")),
+            new Passage("book",
+                "師父的字寫得很大：" + Tide,
+                new Door('1', "放下本子", "tower")),
+            new Passage("rope",
+                "繩子拉五下，全港都會以為五點到了。五點以前，外海的船還在回來的路上，水道要留給他們。現在真的是五點嗎？",
+                new Door('1', "拉五下", "too_early"),
+                new Door('2', "放開繩子", "tower")),
+            new Passage("gears",
+                "齒輪中間卡著一根小樹枝。你抬頭看，樑上有一個鴿子窩，邊邊少了一塊。",
+                new Door('1', "拿出樹枝", "running"),
+                new Door('2', "先不碰它", "tower")),
+            new Passage("running",
+                "你拿出樹枝，齒輪轉了起來，滴答，滴答。可是針還指著三點十分。鐘停了多久？現在到底幾點？",
+                new Door('1', "翻開本子", "tide_table"),
+                new Door('2', "看看外面的水", "steps"),
+                new Door('3', "讓鐘自己走", "too_slow")),
+            new Passage("tide_table",
+                "你把燈拿近，看師父寫的字：" + Tide,
+                new Door('1', "看看外面的水", "steps"),
+                new Door('2', "放下本子", "running")),
+            new Passage("steps",
+                "你把燈伸出窗外，往下照。從上面數，一級，兩級，三級。水正好退到第三級石階。",
+                new Door('1', "把鐘調到四點", "too_slow"),
+                new Door('2', "把鐘調到四點半", "half_past"),
+                new Door('3', "翻開本子", "tide_table")),
+            new Passage("half_past",
+                "你把針轉到四點半，還有半個小時。樹枝還在你手上。樑上傳來咕咕的聲音，好像有誰醒了。",
+                new Door('1', "把樹枝放回窩邊", "nest"),
+                new Door('2', "坐下來等五點", "boats_leave")),
+            new Passage("nest",
+                "你爬上梯子，把樹枝放回窩邊，再拿一塊木板墊在下面。這樣樹枝就不會再掉進齒輪。窩裡有兩顆蛋。",
+                new Door('1', "坐下來等五點", "pigeon_leaves")),
+            new Passage("too_late", Ending.Bad,
+                "水退得很低，漁船歪在泥地上，今天誰也不能出海。大家抬頭看鐘，鐘還停在三點十分。沒有人罵你，你反而更難過。"),
+            new Passage("too_early", Ending.Bad,
+                "鐘響了五下，漁船全都開出去，回來的船也正好進港。兩邊在窄窄的水道裡擠成一團，撞壞了三艘。還好沒有人受傷。那時候才四點多。"),
+            new Passage("too_slow", Ending.Bad,
+                "鐘敲五下的時候，水早就太淺了。帶頭的船卡在沙洲上，後面的船也出不去，只能等下一次漲潮。鐘在走，可是走慢了。"),
+            new Passage("boats_leave", Ending.Good,
+                "五點整，大鐘敲了五下。船燈一盞一盞亮起來，排成一排開出港口。你一個人站在鐘樓上，把五下都數完了。"),
+            new Passage("pigeon_leaves", Ending.Good,
+                "五點整，大鐘敲了五下。漁船一艘一艘開出港口，鴿子也飛出去，繞了鐘樓一圈。師父站在樓下，看看自己的錶，對你點點頭。"));
+    }
+}

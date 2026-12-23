@@ -21,11 +21,17 @@ namespace Text101
         }
     }
 
-    /// <summary>One screen of a story. It is an ending when it has no doors.</summary>
+    /// <summary>How a story stops at a passage. An escape is the good ending of the prison.</summary>
+    public enum Ending { None, Escape, Good, Bad }
+
+    /// <summary>One screen of a story. It has doors, or it is an ending.</summary>
     public sealed class Passage
     {
         public readonly string Name, Text;
+        public readonly Ending Ending;
         public readonly IReadOnlyList<Door> Doors;
+
+        public bool Won => Ending == Ending.Escape || Ending == Ending.Good;
 
         public Passage(string name, string text, params Door[] doors)
         {
@@ -33,22 +39,21 @@ namespace Text101
             Text = text;
             Doors = doors;
         }
+
+        public Passage(string name, Ending ending, string text) : this(name, text) => Ending = ending;
     }
 
     public sealed class Story
     {
         public readonly bool Chinese;
-        /// <summary>False when the author stopped before the end.</summary>
-        public readonly bool Finished;
         private readonly Passage[] passages;
 
         /// <summary>Every passage. The story opens with the first one.</summary>
         public IReadOnlyList<Passage> Passages => passages;
 
-        public Story(bool chinese, bool finished, params Passage[] passages)
+        public Story(bool chinese, params Passage[] passages)
         {
             Chinese = chinese;
-            Finished = finished;
             this.passages = passages;
         }
 

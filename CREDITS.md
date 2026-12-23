@@ -4,8 +4,6 @@
 
 The 2017 version of this game was made while taking [The Complete Unity Developer](http://gdev.tv/cudgithub) by GameDev.tv. The prison story follows the course's Text101 section: [CompleteUnityDeveloper/Text101-Original](https://github.com/CompleteUnityDeveloper/Text101-Original). The remake still tells it in the course's words, with the typing mistakes corrected, in `Assets/Text101/Rules/Prison.cs`.
 
-The unfinished Chinese story, in `Assets/Text101/Rules/Headache.cs`, is by Ian Ho.
-
 The 2017 version is still in this repo's history, up to commit [`7ca22bb`](https://github.com/evilryo0309/text101/tree/7ca22bbc5917ab8bbc00db09f7087f09e29cfb1f). The remake holds none of its files.
 
 The course's repo comes with this notice:
@@ -19,6 +17,12 @@ The course's repo comes with this notice:
 > The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 >
 > THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## The Chinese story
+
+"The stopped clock" (〈停住的鐘〉), in `Assets/Text101/Rules/StoppedClock.cs`, was written for this remake in 2026.
+
+The 2017 version had an unfinished Chinese story. It is removed because its origin is unknown, so this repo names no author for it.
 
 ## The fonts
 

@@ -18,7 +18,7 @@ namespace Text101
         private DialLook look;
         private Speaker speaker;
         private Vector2Int screen;
-        private bool probed, escaped;
+        private bool probed, won;
 
         private View View => View.Fit(screen.x, screen.y, stage.Layout.Field.Width, stage.Layout.Field.Height);
 
@@ -46,8 +46,8 @@ namespace Text101
             FollowScreen();
             stage.Advance(Time.unscaledDeltaTime);
             if (ReadKeys() || ReadPointer()) speaker.Play(Chimes.Tap);
-            if (stage.Escaped && !escaped) speaker.Play(Chimes.Won);
-            escaped = stage.Escaped;
+            if (stage.Won && !won) speaker.Play(Chimes.Won);
+            won = stage.Won;
             if (probed) WebPage.ShareState(stage.Describe(View));
         }
 

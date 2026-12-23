@@ -39,9 +39,8 @@ public class StageTests
         Assert.That(LabelsOf(stage), Is.EqualTo(new[] { "BACK TO START" }));
     }
 
-    [TestCase("2", "頭好痛..")]
-    [TestCase("20", "眼前好糊，剛剛好像聽到一個小聲音掉下來...")]
-    [TestCase("21", "咳咳咳...怎麼有東西掉到我的喉嚨")]
+    [TestCase("211", "齒輪中間卡著一根小樹枝。你抬頭看，樑上有一個鴿子窩，邊邊少了一塊。")]
+    [TestCase("22", "你跟自己說，鐘等一下就會走。再張開眼睛，窗外已經亮了。外面還是一點聲音也沒有。")]
     public void TheWholePassageIsWritten(string keys, string text)
     {
         var stage = Read(keys);
@@ -50,12 +49,26 @@ public class StageTests
         Assert.That(TextOf(stage), Is.EqualTo(text));
     }
 
-    [TestCase("20")]
-    [TestCase("21")]
-    public void WhereTheStoryStopsTheKeysLeadBackToTheTitle(string keys)
+    [TestCase("2111222", "boats_leave")]
+    [TestCase("21111122", "boats_leave")]
+    [TestCase("2121112211", "pigeon_leaves")]
+    public void TheClockCanBeSetRightAndTheBoatsLeaveOnTime(string keys, string ending)
     {
         var stage = Read(keys);
         Wait(stage, 30f);
+
+        Assert.That((stage.Passage.Name, stage.Won, stage.Caption), Is.EqualTo((ending, true, "A good ending")));
+    }
+
+    [TestCase("221", "too_late")]
+    [TestCase("2131", "too_early")]
+    [TestCase("21113", "too_slow")]
+    [TestCase("211121", "too_slow")]
+    public void AWrongChoiceLeadsToABadEndingAndBackToTheTitle(string keys, string ending)
+    {
+        var stage = Read(keys);
+        Wait(stage, 30f);
+        Assert.That((stage.Passage.Name, stage.Won, stage.Caption), Is.EqualTo((ending, false, "A bad ending")));
 
         Assert.That(stage.Press('1'), Is.False);
         Assert.That(stage.Press('0'), Is.True);

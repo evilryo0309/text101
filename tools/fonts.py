@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "Assets/Text101/Fonts"
 WORDS = [
     ROOT / "Assets/Text101/Rules" / name
-    for name in ("Words.cs", "Prison.cs", "Headache.cs")
+    for name in ("Words.cs", "Prison.cs", "StoppedClock.cs")
 ]
 SOURCE = "https://raw.githubusercontent.com/google/fonts/main/ofl/"
 CACHE = Path(tempfile.gettempdir()) / "text101-fonts"

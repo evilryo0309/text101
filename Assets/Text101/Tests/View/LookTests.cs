@@ -51,9 +51,13 @@ public class LookTests
             Press("S");
             Shoot("escaped", 6f);
             Press("02");
-            Shoot("headache", 5f);
-            Press("0");
-            Shoot("unfinished", 5f);
+            Shoot("clock", 10f);
+            Press("131");
+            Shoot("bad-ending", 10f);
+            Press("02111221");
+            Shoot("nest", 10f);
+            Press("1");
+            Shoot("good-ending", 6f);
         }
         finally
         {
@@ -79,7 +83,7 @@ public class LookTests
         using var painter = new Painter(Shader.Find("Kit/Paint"));
         painter.Paint(View.Fit(width, height, field.Width, field.Height), () => { });
 
-        foreach (var passage in Prison.Story.Passages.Concat(Headache.Story.Passages))
+        foreach (var passage in Prison.Story.Passages.Concat(StoppedClock.Story.Passages))
         {
             var lines = Paragraph.Wrap(passage.Text, layout.TextWidth, part => painter.Measure(fonts.Sans, part, DialLook.TextSize));
             var lastLine = layout.FirstLine + (lines.Count - 1) * DialLook.Leading;
