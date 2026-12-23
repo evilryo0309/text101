@@ -80,7 +80,7 @@ namespace Text101
             get
             {
                 if (OnTitle) return new[] { new Door('1', Words.Prison), new Door('2', Words.Headache) };
-                return Ended && Story.Finished ? new[] { new Door('0', Words.Back) } : Passage.Doors;
+                return Ended ? new[] { new Door('0', Words.Back) } : Passage.Doors;
             }
         }
 
@@ -129,7 +129,6 @@ namespace Text101
         public bool Press(char key)
         {
             var doors = Doors;
-            if (doors.Count == 0 && !Writing) return Choose(key - '0');
             for (var i = 0; i < doors.Count && !Writing; i++)
                 if (key == doors[i].Key || key == Enter && IsMain(i)) return Choose(i);
             if (key == Enter || doors.Any(door => door.Key == key)) Hurry();
@@ -141,7 +140,7 @@ namespace Text101
         {
             if (ButtonShare < 1f) return false;
             if (OnTitle) Open(Stories[door]);
-            else if (Ended && Story.Finished) Open(null);
+            else if (Ended) Open(null);
             else Show(Story.Find(Doors[door].To));
             return true;
         }
