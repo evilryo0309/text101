@@ -15,9 +15,13 @@ Every file in the game that is not code. `tools/test/assets.test.mjs` fails when
 | `Assets/Text101/Text101.unity` | 遊戲場景 | Ian Ho 自製 | Ian Ho |
 | `Assets/Kit/Unity/Paint.shader` | 畫圖形和字 | Ian Ho 自製 | Ian Ho |
 | `Assets/WebGLTemplates/FullPage/index.html` | 網頁外框、載入圓環、分頁圖示 | Ian Ho 自製 | Ian Ho |
-| `docs/play.gif` | README 的遊戲畫面 | 用 `tools/play.mjs` 從網頁版錄下 | Ian Ho。〈越獄〉的文字是課程的，[MIT](CREDITS.md) |
-| `docs/before-after.png` | 原作和重做放在一起 | 右邊兩張用 `tools/play.mjs` 從重做的網頁版拍下。左邊兩張拍自原作，拍〈越獄〉那張時關掉了課程的標題圖 | Ian Ho。〈越獄〉的文字是課程的，[MIT](CREDITS.md) |
+| `docs/play.gif` | README 的遊戲畫面 | 用 `tools/play.mjs` 從網頁版錄下，只留〈停住的鐘〉走到好結局的那一段 | Ian Ho |
+| `docs/before-after.png` | 原作和重做放在一起 | 中間和右邊用 `tools/play.mjs` 從重做的網頁版拍下。左邊拍自原作的〈越獄〉，拍的時候關掉了課程的標題圖 | Ian Ho。〈越獄〉的文字是課程的，[MIT](CREDITS.md) |
 
 轉盤、星星和按鈕都是程式畫的圖形，在 `Assets/Text101/View/DialLook.cs`、`Assets/Kit/Unity/Dial.cs` 和 `Assets/Kit/Unity/DialPen.cs`。音效在開始時由程式合成，音符寫在 `Assets/Kit/Core/Chimes.cs`。這兩類沒有素材檔。
 
 The dial, the stars and the buttons are drawn by code. The sounds are synthesised by code when the game starts. Neither has a file.
+
+遊戲裡的文字寫在程式碼裡，所以不在表格中。〈越獄〉是課程的文字，見 [CREDITS.md](CREDITS.md)。〈停住的鐘〉是為這次重做新寫的。2017 年那個沒寫完的中文故事已經拿掉，因為來源不明。`tools/test/assets.test.mjs` 也會檢查它沒有回來。
+
+The texts are in the code, so they are not in the table. The prison story is the course's, see [CREDITS.md](CREDITS.md). The stopped clock was written for this remake. The unfinished Chinese story from 2017 is removed because its origin is unknown, and `tools/test/assets.test.mjs` also checks that it stays out.
