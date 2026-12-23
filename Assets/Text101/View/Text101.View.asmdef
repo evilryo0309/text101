@@ -1,0 +1,5 @@
+{
+    "name": "Text101.View",
+    "rootNamespace": "Text101",
+    "references": ["Kit.Core", "Kit.Unity", "Text101.Rules"]
+}

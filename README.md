@@ -1,35 +1,72 @@
 # Text101
 
-> A Unity text adventure practice in C#, kept in two versions: an enum state machine and an unfinished ScriptableObject rewrite.
+> A 2017 Unity practice game, remade in 2026 as a small browser game: two text adventures told on one dial, a prison escape in English and the start of a story in Chinese.
 
-Unity 文字冒險遊戲練習。2021 年 4 月提交到 GitHub,舊版檔案的 `.meta` 記錄的建立時間是 2017 年 12 月。專案內保留了兩個版本。
+2017 年底上 Unity 課時做的文字冒險，2026 年重做成瀏覽器小遊戲。原作有兩個故事：〈越獄〉是課程的英文故事，走得到結局；〈頭好痛〉是自己改寫的中文故事，只寫了開頭。重做後兩個都能從同一個畫面開始讀。
 
-## 內容
+![從牢房一路走到院子，再讀沒寫完的中文故事](docs/play.gif)
 
-**舊版 (`Assets/Old Version`)**
+## 玩法
 
-- `TextController.cs` 用 `enum States` 和一長串 `if` 做狀態機,每個狀態是一個方法。
-- 故事是英文的逃獄劇情,玩家按畫面提示的字母鍵選擇下一步。
+- 手機：按畫面上的按鈕選下一步。字還在跑的時候點一下，整段會一次出現。
+- 電腦：按每個按鈕左邊的字母或數字，故事裡的按鍵和原作一樣。Enter 是琥珀色的按鈕，滑鼠也可以。
+- 右上角的喇叭關掉聲音。
+- 圓盤的外圈一格是一個場景，琥珀色是看過的，白色指針是現在這一個。
+- 系統設定「減少動態」時，字會直接出現，也沒有碎片和轉場。
 
-**新版 (`Assets/Text101`)**
+## 和 2017 年的版本差在哪
 
-- 每一段故事是一個 `State` ScriptableObject 資產,內含故事文字和下一段的清單 (`State.cs`)。
-- `State` 掛了 `CreateAssetMenu`,可以從編輯器選單「建立故事資料」新增。
-- `AdvantureGame.cs` 用 Coroutine 逐字顯示故事,按 0 或 1 選擇下一段。
-- 故事改寫成中文,字型用 Noto Sans CJK TC。目前只有 A0.Intro、B0、B1、C0 四個資產,故事還沒寫完。
+左邊兩張是原作在手機大小的畫面，右邊兩張是重做的版本。原作的〈越獄〉在文字上方還有課程的標題圖，拍這張時關掉了。
 
-## 學到的東西
+![原作和重做的畫面](docs/before-after.png)
 
-- 把寫死在程式裡的狀態機改成資料驅動的 ScriptableObject。
-- 用 Coroutine 做打字機效果。
-- ScriptableObject 的 `Awake`、`OnEnable`、`OnDisable`、`OnDestroy` 生命週期 (`ScriptObj.cs`、`ScriptObjExample.cs`)。
+| | 2017 | 2026 |
+| --- | --- | --- |
+| Unity | 2020.3.3f1 | 6000.7.1f1 (Unity 6.7 LTS) |
+| 在哪裡玩 | Unity 編輯器 | 瀏覽器，手機和電腦 |
+| 怎麼選 | 只能用鍵盤 | 觸控、滑鼠、鍵盤 |
+| 中文故事逐字顯示 | 每段少最後一個字元 | 整段都會出現 |
+| 中文故事走到底 | 再按鍵就當掉 | 說明故事只寫到這裡，可以回到開頭 |
+| 英文故事 | 有幾個錯字 | 改好了 |
+| 規則的測試 | 沒有 | 有，不用打開 Unity 編輯器的視窗 |
 
-## 技術
+原作留在這個 repo 的歷史裡，最後一個 commit 是 [`7ca22bb`](https://github.com/evilryo0309/text101/tree/7ca22bbc5917ab8bbc00db09f7087f09e29cfb1f)。它先用 `enum` 和一長串 `if` 做狀態機，後來改成一段故事一個 ScriptableObject。重做的版本把故事寫成資料，兩個故事用同一套規則。
 
-Unity 2020.3.3f1、C#、Unity UI。
+## 程式怎麼分
 
-## 執行方式
+| 資料夾 | 內容 | 用到 Unity 嗎 |
+| --- | --- | --- |
+| `Assets/Kit/Core` | 可以重用的規則：曲線、圖形、按鈕、斷行、聲音合成 | 沒有 |
+| `Assets/Kit/Unity`、`Assets/Kit/Web` | 可以重用的外層：畫圖、觸控、播放、網頁建置 | 有 |
+| `Assets/Text101/Rules` | 兩個故事和讀故事的規則 | 沒有 |
+| `Assets/Text101/View` | 把規則畫到螢幕上 | 有 |
+| `tools` | 測試、建置、自動試玩 | |
 
-1. 用 Unity 2020.3.3f1 開啟專案資料夾。
-2. 開啟 `Assets/Old Version/Game_old.unity` (舊版) 或 `Assets/Text101/Game.unity` (新版)。
-3. 按 Play。
+沒有用到 Unity 的資料夾在 `.asmdef` 設了 `noEngineReferences`，不小心用到就編譯不過。
+
+加一段故事，就是在 `Prison.cs` 或 `Headache.cs` 多寫一個 `Passage`。測試會檢查每一段都走得到、放得進手機畫面。寫了新的字以後要跑一次 `uv run --with fonttools python tools/fonts.py`，字型裡才有那些字。
+
+## 自己跑
+
+需要 Unity 6000.7.1f1 加 Web Build Support、Unity CLI (`winget install Unity.CLI`)、Node.js 22 以上和 Chrome。全部在背景執行，不會跳出視窗。
+
+```sh
+node tools/unity-web.mjs check .            # 需要的東西都裝好了嗎
+node tools/unity-web.mjs test .             # 規則和畫面的測試
+node --test "tools/test/*.test.mjs"         # 工具和素材清單的測試
+node tools/unity-web.mjs build . ../web     # 做出網頁版
+node tools/play.mjs ../web                  # 用觸控逃出監獄，再讀中文故事
+node tools/play.mjs ../web --keys           # 換成鍵盤再玩一次
+```
+
+`../web` 是靜態檔案，放到任何網站的任何子路徑都能玩。網址加 `?lang=en` 會換成英文介面，故事保持原來的語言。
+
+## In English
+
+A text adventure from a Unity course, made at the end of 2017 and remade in 2026. The prison escape is the course's story, in English, and it has an ending. The headache is a story of my own in Chinese, and only its start was written. In the original, every Chinese passage lost its last character, and a key pressed where that story stops crashed the game. This one runs in a browser on a phone or a computer. Both stories are data, read by one set of rules in an assembly that cannot reference Unity. Add `?lang=en` to the address for English menus.
+
+## 致謝 Credits
+
+原作是跟著 GameDev.tv 的 [The Complete Unity Developer](http://gdev.tv/cudgithub) 課程做的，〈越獄〉的故事也來自課程。課程的授權聲明在 [CREDITS.md](CREDITS.md)，每個素材的來源和授權在 [ASSETS.md](ASSETS.md)。
+
+The original was made while taking [The Complete Unity Developer](http://gdev.tv/cudgithub) by GameDev.tv, and the prison story comes from the course. The course's licence notice is in [CREDITS.md](CREDITS.md), and the source and licence of every asset is in [ASSETS.md](ASSETS.md).

@@ -1,0 +1,6 @@
+{
+    "name": "Text101.Rules",
+    "rootNamespace": "Text101",
+    "references": ["Kit.Core"],
+    "noEngineReferences": true
+}
