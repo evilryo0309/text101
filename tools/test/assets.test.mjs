@@ -36,6 +36,22 @@ test('no file from the original game is left', () => {
   assert.deepEqual(left, []);
 });
 
+test('no text of the unfinished Chinese story from 2017 is left, because nobody knows who wrote it', () => {
+  const passages = git('grep', '-h', '-o', '-E', 'story: ".*"', ORIGINAL, '--', 'Assets/Text101/State').trim().split('\n')
+    .map((line) => JSON.parse(line.slice(line.indexOf('"'))));
+  const old = passages.flatMap((passage) => passage.match(/\p{Script=Han}{3,}/gu) ?? []);
+  // The name of a story is as short as three characters.
+  old.push(passages[0].match(/\p{Script=Han}+/u)[0]);
+  assert.ok(old.length > 5, `the 2017 story has only ${old.length} phrases`);
+
+  const texts = files.filter((file) => /\.(cs|md|mjs|py|html|unity|json)$/.test(file));
+  const left = texts.flatMap((file) => {
+    const text = read(file).toString('utf8');
+    return old.filter((phrase) => text.includes(phrase)).map((phrase) => `${file}: ${phrase}`);
+  });
+  assert.deepEqual(left, []);
+});
+
 /** The characters a TrueType font can draw. */
 function charactersOf(font) {
   const tables = new Map();
