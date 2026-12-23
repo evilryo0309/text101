@@ -2,6 +2,8 @@
 
 > A 2017 Unity practice game, remade in 2026 as a small browser game: two text adventures told on one dial, a prison escape in English and a night in a harbour clock tower in Chinese.
 
+**[在瀏覽器裡玩](https://evilryo0309.github.io/demos/text101/)** · [Play in English](https://evilryo0309.github.io/demos/text101/?lang=en) · [作品頁 Work page](https://evilryo0309.github.io/work/first-steps-in-unity/) · [自己跑 Run it yourself](#自己跑)
+
 2017 年底上 Unity 課時做的文字冒險，2026 年重做成瀏覽器小遊戲。遊戲裡有兩個故事，從同一個畫面開始讀。〈越獄〉是課程的英文故事。〈停住的鐘〉是為這次重做新寫的中文故事：半夜，漁港的大鐘停了，要在五點以前把它調準，漁船才能準時出港。它有兩個好結局和三個壞結局。
 
 原作裡還有一個沒寫完的中文故事。因為不知道是誰寫的，重做時拿掉了。
