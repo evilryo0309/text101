@@ -52,8 +52,8 @@ namespace Text101
         public bool Ended => !OnTitle && Passage.Doors.Count == 0;
 
         /// <summary>How many characters of the passage are on the screen.</summary>
-        public int Shown => OnTitle ? 0 : Math.Min((int)written, Passage.Text.Length - 1);
-        public bool Writing => !OnTitle && Shown < Passage.Text.Length - 1;
+        public int Shown => OnTitle ? 0 : Math.Min((int)written, Passage.Text.Length);
+        public bool Writing => !OnTitle && Shown < Passage.Text.Length;
 
         /// <summary>How far the buttons of this screen have come in. They work from 1.</summary>
         public float ButtonShare => Writing ? 0f : Curve.Seg(Age, 0f, Rest);
