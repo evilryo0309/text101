@@ -39,6 +39,17 @@ public class StageTests
         Assert.That(LabelsOf(stage), Is.EqualTo(new[] { "BACK TO START" }));
     }
 
+    [TestCase("2", "頭好痛..")]
+    [TestCase("20", "眼前好糊，剛剛好像聽到一個小聲音掉下來...")]
+    [TestCase("21", "咳咳咳...怎麼有東西掉到我的喉嚨")]
+    public void TheWholePassageIsWritten(string keys, string text)
+    {
+        var stage = Read(keys);
+        Wait(stage, 30f);
+
+        Assert.That(TextOf(stage), Is.EqualTo(text));
+    }
+
     [Test]
     public void ThePassageIsWrittenLetterByLetterAndThenTheButtonsCome()
     {
