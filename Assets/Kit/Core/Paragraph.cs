@@ -41,6 +41,20 @@ namespace Kit
             return lines;
         }
 
+        /// <summary>
+        /// Puts a text on one line and makes it smaller when it is too wide. Where that would make it hard to read, it
+        /// keeps its size and takes more lines.
+        /// </summary>
+        /// <param name="smallest">The smallest size that is easy to read.</param>
+        /// <param name="measure">The width of a text on one line, in a size.</param>
+        public static (float Size, List<Line> Lines) Fit(string text, float size, float smallest, float widest, Func<string, float, float> measure)
+        {
+            var fitted = size * Math.Min(1f, widest / measure(text, size));
+            return fitted >= smallest
+                ? (fitted, new List<Line> { new Line(0, text.Length) })
+                : (size, Wrap(text, widest, part => measure(part, size)));
+        }
+
         private static bool CanBreak(char before, char after) =>
             (IsChinese(before) || IsChinese(after)) && NeverLast.IndexOf(before) < 0 && NeverFirst.IndexOf(after) < 0;
 

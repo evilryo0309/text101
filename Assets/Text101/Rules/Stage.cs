@@ -142,7 +142,7 @@ namespace Text101
         public string Describe(in View view) =>
             $"{{\"step\":\"{(OnTitle ? "Title" : "Reading")}\",\"scene\":{Probe.Quote(OnTitle ? "" : Passage.Name)}," +
             $"\"text\":{Probe.Quote(OnTitle ? "" : Passage.Text.Substring(0, Shown))},\"caption\":{Probe.Quote(OnTitle ? "" : Caption)}," +
-            $"\"seen\":{seen.Count},\"ready\":{(ButtonShare < 1f ? "false" : "true")},\"buttons\":{Probe.Buttons(Buttons, view)}}}";
+            $"\"seen\":{seen.Count},\"ready\":{(ButtonShare < 1f ? "false" : "true")},{Probe.Size(Layout.Field)},\"buttons\":{Probe.Buttons(Buttons, view)}}}";
 
         private void Open(Story story)
         {

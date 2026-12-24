@@ -12,7 +12,7 @@
 
 ## 玩法
 
-- 手機：按畫面上的按鈕選下一步。字還在跑的時候點一下，整段會一次出現。
+- 手機：按畫面上的按鈕選下一步。字還在跑的時候點一下，整段會一次出現。直拿、橫拿都能玩。
 - 電腦：按每個按鈕左邊的字母或數字，故事裡的按鍵和原作一樣。Enter 是琥珀色的按鈕，滑鼠也可以。
 - 右上角的喇叭關掉聲音。
 - 圓盤的外圈一格是一個場景，琥珀色是看過的，白色指針是現在這一個。
@@ -68,7 +68,7 @@ node tools/play.mjs ../web --keys           # 換成鍵盤再玩一次
 
 ## In English
 
-A text adventure from a Unity course, made at the end of 2017 and remade in 2026. The prison escape is the course's story, in English. The stopped clock is a new story in Chinese, written for this remake. The big clock of a fishing harbour stops at night, and you have to set it right before the boats leave at five. It has two good endings and three bad ones. The original had an unfinished Chinese story, which is gone because nobody knows who wrote it. In the original, every Chinese passage lost its last character, and a key pressed where that story stops crashed the game. This one runs in a browser on a phone or a computer. Both stories are data, read by one set of rules in an assembly that cannot reference Unity. Add `?lang=en` to the address for English menus.
+A text adventure from a Unity course, made at the end of 2017 and remade in 2026. The prison escape is the course's story, in English. The stopped clock is a new story in Chinese, written for this remake. The big clock of a fishing harbour stops at night, and you have to set it right before the boats leave at five. It has two good endings and three bad ones. The original had an unfinished Chinese story, which is gone because nobody knows who wrote it. In the original, every Chinese passage lost its last character, and a key pressed where that story stops crashed the game. This one runs in a browser on a phone held either way or on a computer. Both stories are data, read by one set of rules in an assembly that cannot reference Unity. Add `?lang=en` to the address for English menus.
 
 ## 致謝 Credits
 

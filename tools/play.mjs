@@ -1,5 +1,6 @@
 // Plays the web build in headless Chrome, by touch on a 390 px phone or with --keys on a computer. It escapes from the
-// prison, and then reads the story of the stopped clock twice, to a bad ending and to a good one.
+// prison, and turns the phone on the way. Then it reads the story of the stopped clock twice, to a bad ending and to a
+// good one.
 //
 //   node tools/play.mjs <buildDir> [--keys] [--lang en] [--size 390x844] [--calm] [--pictures <dir>] [--record <dir>]
 import { run } from './player.mjs';
@@ -24,6 +25,7 @@ await run(async (game) => {
     const now = await game.until(`the passage ${scene}, complete`, (state) => state.scene === scene && state.ready, 12_000);
     await sleep(500);
     await game.picture(scene);
+    if (scene === 'corridor_1') await game.turn();
     return now;
   }
 
