@@ -24,7 +24,7 @@ public class ReadableTests
     };
 
     [Test]
-    public void EveryWordCanBeReadOnAPhone([ValueSource(nameof(Phones))] Vector2Int phone, [Values] bool chinese)
+    public void EveryWordCanBeReadOnAPhone([ValueSource(nameof(Phones))] Vector2Int phone, [Values] bool chinese, [Values] bool touch)
     {
         var fonts = FontsInTheBuild();
         var field = Field.Fit(phone.x, phone.y);
@@ -35,7 +35,7 @@ public class ReadableTests
         var target = new RenderTexture(16, 16, 0, RenderTextureFormat.ARGB32);
         RenderTexture.active = target;
 
-        Stage Open() => new Stage(field, chinese ? Words.Zh : Words.En, calm: false) { Touch = true };
+        Stage Open() => new Stage(field, chinese ? Words.Zh : Words.En, calm: false) { Touch = touch };
 
         void Read(string screen, Stage stage)
         {
