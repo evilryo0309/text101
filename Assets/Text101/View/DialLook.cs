@@ -73,10 +73,15 @@ namespace Text101
         {
             var (words, layout) = (stage.Words, stage.Layout);
             var x = layout.TextMiddle;
-            var (size, width) = (painter.View.AtLeast(16f, DialPen.Readable), layout.Field.Low ? layout.TextWidth * 0.9f : layout.TextWidth);
             pen.Name(Words.Name, x, layout.Name, layout.NameSize);
             pen.Body(words.Subtitle, x, layout.Name + 30f, 15f, layout.TextWidth, DialInk.Then);
-            pen.Paragraph(words.Pick, Lines(pen, words.Pick, size, width), int.MaxValue, x, layout.Name + (layout.Field.Low ? 64f : 78f), size, size * 1.6875f, DialInk.Light, pivot: 0.5f);
+            if (layout.Field.Low)
+            {
+                pen.Body(words.Pick, x, layout.Name + 64f, 16f, layout.TextWidth, DialInk.Light);
+                return;
+            }
+            var size = painter.View.AtLeast(16f, DialPen.Readable);
+            pen.Paragraph(words.Pick, Lines(pen, words.Pick, size, layout.TextWidth), int.MaxValue, x, layout.Name + 78f, size, size * 1.6875f, DialInk.Light, pivot: 0.5f);
         }
 
         private void DrawPassage(in DialPen pen, Stage stage)
