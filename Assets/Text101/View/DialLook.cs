@@ -16,10 +16,12 @@ namespace Text101
         private const float Inner = 0.72f, Middle = (1f + Inner) / 2f;
         /// <summary>Space between two scenes, in units along the rim.</summary>
         private const float Between = 4f;
+        /// <summary>Room for the key at the left end of a button, and the narrowest button that has it.</summary>
+        private const float KeyRoom = 44f, NarrowestWithKey = 240f;
 
         private readonly Painter painter;
         private readonly DialFonts fonts;
-        private (string Text, float Width, float Scale) wrapped;
+        private (string Text, float Size, float Width, float Scale) wrapped;
         private List<Line> lines;
 
         public DialLook(Painter painter, DialFonts fonts)
@@ -71,9 +73,15 @@ namespace Text101
         {
             var (words, layout) = (stage.Words, stage.Layout);
             var x = layout.TextMiddle;
-            pen.Name(Words.Name, x, layout.Name, 56f);
+            pen.Name(Words.Name, x, layout.Name, layout.NameSize);
             pen.Body(words.Subtitle, x, layout.Name + 30f, 15f, layout.TextWidth, DialInk.Then);
-            pen.Paragraph(words.Pick, Lines(pen, words.Pick, 16f, layout.TextWidth), int.MaxValue, x, layout.Name + 78f, 16f, 27f, DialInk.Light, pivot: 0.5f);
+            if (layout.Field.Low)
+            {
+                pen.Body(words.Pick, x, layout.Name + 64f, 16f, layout.TextWidth, DialInk.Light);
+                return;
+            }
+            var size = painter.View.AtLeast(16f, DialPen.Readable);
+            pen.Paragraph(words.Pick, Lines(pen, words.Pick, size, layout.TextWidth), int.MaxValue, x, layout.Name + 78f, size, size * 1.6875f, DialInk.Light, pivot: 0.5f);
         }
 
         private void DrawPassage(in DialPen pen, Stage stage)
@@ -81,13 +89,14 @@ namespace Text101
             var (layout, text) = (stage.Layout, stage.Passage.Text);
             var ended = stage.Ended && !stage.Writing;
             pen.Body(stage.Caption, layout.DialX, layout.Caption, 16f, layout.DialRadius * 3f, ended ? DialInk.Now : DialInk.Then);
-            pen.Paragraph(text, Lines(pen, text, TextSize, layout.TextWidth), stage.Shown, layout.TextLeft, layout.FirstLine, TextSize, Leading, DialInk.Light);
+            var size = painter.View.AtLeast(TextSize, DialPen.Readable);
+            pen.Paragraph(text, Lines(pen, text, size, layout.TextWidth), stage.Shown, layout.TextLeft, layout.FirstLine, size, Leading * size / TextSize, DialInk.Light);
         }
 
         /// <summary>Wrapping measures every word, so it is done once for each text and size of the window.</summary>
         private List<Line> Lines(in DialPen pen, string text, float size, float width)
         {
-            var now = (text, width, painter.View.Scale);
+            var now = (text, size, width, painter.View.Scale);
             if (now == wrapped) return lines;
             wrapped = now;
             return lines = pen.Wrap(text, size, width);
@@ -98,8 +107,9 @@ namespace Text101
             var share = stage.ButtonShare;
             foreach (var button in stage.Buttons)
             {
-                pen.Button(button, button.Choice == down, share);
-                if (stage.Touch) continue;
+                var showsKey = !stage.Touch && button.Zone.Width >= NarrowestWithKey;
+                pen.Button(button, button.Choice == down, share, showsKey ? KeyRoom : 0f);
+                if (!showsKey) continue;
                 var ink = button.Main ? DialInk.OnNow : DialInk.Then;
                 pen.Body(stage.Doors[button.Choice].Key.ToString(), button.Zone.Left + 28f, button.Zone.Y + 5.5f, 15f, 24f, ink.Fade(share));
             }
