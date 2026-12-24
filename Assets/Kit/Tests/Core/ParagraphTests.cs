@@ -30,4 +30,25 @@ public class ParagraphTests
 
     [Test]
     public void AnEmptyTextIsOneEmptyLine() => Assert.That(Lines("", 8f), Is.EqualTo(new[] { "" }));
+
+    [TestCase(10f, 10f)]
+    [TestCase(8f, 8f)]
+    public void ALineThatIsALittleTooWideIsMadeSmaller(float widest, float size)
+    {
+        var fitted = Paragraph.Fit("0123456789", 10f, 7f, widest, Measure);
+
+        Assert.That((fitted.Size, fitted.Lines.Count), Is.EqualTo((size, 1)));
+    }
+
+    [Test]
+    public void ALineThatWouldBeTooSmallToReadKeepsItsSizeAndTakesMoreLines()
+    {
+        var (size, lines) = Paragraph.Fit("pick a number", 10f, 7f, 7f, Measure);
+
+        Assert.That(size, Is.EqualTo(10f));
+        Assert.That(lines.Select(line => (line.Start, line.Length)), Is.EqualTo(new[] { (0, 6), (7, 6) }));
+    }
+
+    /// <summary>Every character is a tenth of the size of the font.</summary>
+    private static float Measure(string text, float size) => text.Length * size / 10f;
 }
